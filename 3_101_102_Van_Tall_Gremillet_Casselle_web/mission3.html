@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 3: Analyse des Données KDou</title>
+    <link rel="Stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>Mission 3 : Indicateurs Clés</h2>
+        <ul>
+            <li><a href="#contexte" class="nav-link">Contexte de la Mission</a></li>
+            <li><a href="#indicateur1" class="nav-link">Indicateur 1</a></li>
+            <li><a href="#indicateur2" class="nav-link">Indicateur 2</a></li>
+            <li><a href="#indicateur3" class="nav-link">Indicateur 3</a></li>
+            <li><a href="#indicateur4" class="nav-link">Indicateur 4</a></li>
+        </ul>
+        <hr>
+        <ul>
+            <li><a href="Accueil.html" class="nav-link">Accueil</a></li>
+            <li><a href="mission1.html" class="nav-link">Mission 1</a></li>
+            <li><a href="mission2.html" class="nav-link">Mission 2</a></li>
+            <li><a href="mission3.html" class="nav-link">Mission 3</a></li>
+            <li><a href="conclusion.html" class="nav-link">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <section id="contexte" class="project-section context-block">
+            <h1>Mission 3: Analyse des Données KDou par SQL</h1>
+            <h2>Contexte de la Mission</h2>
+                <p>Cette mission vise à analyser en profondeur les données de la nouvelle version de KDou en utilisant SQL, afin d'extraire des indicateurs stratégiques pour la prise de décision.</p>
+        </section>
+
+        <hr class="indicator-separator">
+
+        <section id="indicateur1" class="project-section indicator-block">
+            <h2 class="indicator-title">Indicateur 1</h2>
+            <div class="indicator-part">
+                <h3>1. Énoncé</h3>
+                    <p>Cette requête nommée GroupesColis classe les commandes distinctes par pays de départ, ville, année de commande puis mois de commande et affiche les numéros de commande correspondants. Une sous requête est utilisée pour faire en sorte qu’au moins deux commandes selon les critères donnés plus tôt soient affichés.</p>
+            </div>
+            <div class="indicator-part">
+                <h3>2. Objectif</h3>
+                    <p>L’entreprise KDou aillant une démarche écologique, ils peuvent limiter le voyage de colis uniques. Ainsi, ils peuvent demander l’envoie en même temps de plusieurs colis, pouvant à la fois limiter l’emprunte carbone mais aussi les coûts d’envoi puisque pour 3 colis par exemple, il n’y aura qu’à payer le transport d’un gros paquet plutôt que celui de 3 petits.</p>
+            </div>
+            <div class="indicator-part sql-code-block">
+                <h3>3. Requête SQL</h3>
+                <pre><code>
+SELECT DISTINCT P.PaysFR AS [Pays provenance] ,CL.Ville AS [Ville destination], month(CO.DateCde) AS Mois, year(CO.DateCde) AS Annee, CO.CodeCli AS CodeCli, CO.[N° commande] AS NumCommande
+FROM ((((Pays AS P INNER JOIN Fournisseur AS F ON P.NoPays=F.NoPays)
+    INNER JOIN Produit AS PR ON F.NoFour=PR.NoFour)
+    INNER JOIN DetailCommande AS DC ON PR.RefProd=DC.[Réf Produit])
+    INNER JOIN Commande AS CO ON DC.[N° commande]=CO.[N° commande])
+    INNER JOIN Clientele AS CL ON CO.CodeCli=CL.CodeCli
+WHERE (SELECT COUNT(*)
+    FROM (((((Pays AS P2 INNER JOIN Fournisseur AS F2 ON P2.NoPays = F2.NoPays)
+        INNER JOIN Produit AS PR2 ON F2.NoFour = PR2.NoFour)
+        INNER JOIN DetailCommande AS DC2 ON PR2.RefProd = DC2.[Réf Produit])
+        INNER JOIN Commande AS CO2 ON DC2.[N° commande] = CO2.[N° commande])
+        INNER JOIN Clientele AS CL2 ON CO2.CodeCli = CL2.CodeCli)
+    WHERE P2.PaysFR = P.PaysFR AND CL2.Ville = CL.Ville AND Month(CO2.DateCde) = Month(CO.DateCde) AND Year(CO2.DateCde) = Year(CO.DateCde) ) > 1
+ORDER BY P.PaysFR, CL.Ville, year(CO.DateCde), month(CO.DateCde);
+                </code></pre>
+            </div>
+            <div class="indicator-part result-image-box">
+                <h3>4. Extrait résultat </h3>
+                <img src="assets/img/1.png" alt="Capture d'écran du résultat SQL dans Access">
+            </div>
+        </section>
+
+        <hr class="indicator-separator">
+
+        <section id="indicateur2" class="project-section indicator-block">
+            <h2 class="indicator-title">Indicateur 2</h2>
+            <div class="indicator-part">
+                <h3>1. Énoncé</h3>
+                <p>Déterminer le coût moyen de transport par unité pour toutes les commandes, puis lister les 5 villes avec le coût unitaire moyen le plus élevé.</p>
+            </div>
+            <div class="indicator-part">
+                <h3>2. Objectif</h3>
+                <p>Évaluer l'efficacité logistique et l'impact environnemental par zone géographique. Un coût de transport unitaire élevé indique une mauvaise performance (par exemple, des livraisons non optimisées), signalant des zones prioritaires d'amélioration. Cette requête est essentielle pour l'optimisation des coûts et le respect de l'environnement. Un coût de port élevé par unité implique une plus grande consommation de carburant par produit livré. Identifier les villes les moins efficaces permet à KDou de cibler et de réduire son empreinte carbone logistique.</p>
+            </div>
+            <div class="indicator-part sql-code-block">
+                <h3>3. Requête SQL</h3>
+                <pre><code>
+SELECT TOP 5 CL.Ville, COUNT (C.[N° commande]) AS NbCommandes, SUM(DC.Quantité) AS UnitesVendues, (SUM(C.Port)/SUM(DC.Quantité)) AS PortMoyenParUnite
+FROM (COMMANDE AS C INNER JOIN CLIENTELE AS CL ON C.CodeCli=CL.CodeCli) INNER JOIN DETAILCOMMANDE AS DC ON C.[N° commande]=DC.[N° commande]
+GROUP BY CL.Ville
+HAVING COUNT (C.[N° commande]) >= 5
+ORDER BY 4 DESC;
+                </code></pre>
+            </div>
+            <div class="indicator-part result-image-box">
+                <h3>4. Extrait résultat </h3>
+                <img src="assets/img/2.png" alt="Capture d'écran du résultat SQL dans Access">
+            </div>
+        </section>
+
+        <hr class="indicator-separator">
+
+        <section id="indicateur3" class="project-section indicator-block">
+            <h2 class="indicator-title">Indicateur 3</h2>
+            <div class="indicator-part">
+                <h3>1. Énoncé</h3>
+                <p>Créer un indicateur qui compare le chiffre d’affaires réalisé avec des fournisseurs de l’UE et celui réalisé avec des fournisseurs hors UE. Cela complète directement la question 3 et donne à KDou une vision globale: pas seulement le montant hors UE, mais aussi la comparaison entre les deux zones.</p>
+            </div>
+            <div class="indicator-part">
+                <h3>2. Objectif</h3>
+                <p>Cette requête permet à KDou de visualiser la part de son chiffre d’affaires provenant de fournisseurs européens par rapport aux fournisseurs hors UE. Elle met en évidence l’équilibre (ou le déséquilibre) entre circuits courts et circuits plus lointains. Dans une démarche économique et écologique, cet indicateur est utile pour décider s’il faut renforcer les partenariats avec des fournisseurs européens afin de limiter les risques et l’impact environnemental.</p>
+            </div>
+            <div class="indicator-part sql-code-block">
+                <h3>3. Requête SQL</h3>
+                <pre><code>
+SELECT
+    IIF(PA.UE = True, "UE", "Hors UE") AS ZoneGeographique,
+    SUM(
+        (P.CoutAchat * CAT.CoefMarge * DC.[Quantité])
+        - (P.CoutAchat * CAT.CoefMarge * DC.[Quantité] * DC.[Remise (%)])
+        + CO.Port
+    ) AS CA_Zone
+FROM ((((Pays AS PA
+    INNER JOIN Fournisseur AS F ON PA.NoPays = F.NoPays)
+    INNER JOIN Produit AS P ON F.NoFour = P.NoFour)
+    INNER JOIN Categorie AS CAT ON CAT.CodeCateg = P.CodeCateg)
+    INNER JOIN DetailCommande AS DC ON P.RefProd = DC.[Réf Produit])
+    INNER JOIN Commande AS CO ON CO.[N° commande] = DC.[N° commande]
+GROUP BY IIF(PA.UE = True, "UE", "Hors UE")
+ORDER BY CA_Zone DESC;
+                </code></pre>
+            </div>
+            <div class="indicator-part result-image-box">
+                <h3>4. Extrait résultat </h3>
+                <img src="assets/img/resultat3_mission3.jpg" alt="Capture d'écran du résultat SQL dans Access">
+            </div>
+        </section>
+        <hr class="indicator-separator">
+
+        <section id="indicateur4" class="project-section indicator-block">
+            <h2 class="indicator-title">Indicateur 4</h2>
+            <div class="indicator-part">
+                <h3>1. Énoncé</h3>
+                <p>On souhaite connaitre le nombre de commandes par client afin de faire une étude de clientèle et d'optimiser l'offre</p>
+            </div>
+            <div class="indicator-part">
+                <h3>2. Objectif</h3>
+                <p>Pour optimiser son offre, il est intéressant de savoir combien de commandes ont été effectuées par leurs clients pour savoir lesquels sont réguliers et lesquels non. Cela permettrait par la suite de par exemple, de choisir davantage de fournisseur proche de ces clients là ou d’organiser un programme de fidélité.</p>
+            </div>
+            <div class="indicator-part sql-code-block">
+                <h3>3. Requête SQL</h3>
+                <pre><code>
+SELECT Commande.CodeCli, COUNT(Commande.[N° commande]) AS TotalCommandes
+
+FROM Commande
+
+GROUP BY Commande.CodeCli;
+                </code></pre>
+            </div>
+            <div class="indicator-part result-image-box">
+                <h3>4. Extrait résultat </h3>
+                <img src="assets/img/resultat4_mission3.jpg" alt="Capture d'écran du résultat SQL dans Access">
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 2</title>
+    <link rel="Stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>Mission 2</h2>
+        <ul>
+            <li><a href="#contexte" class="nav-link">Contexte de la Mission</a></li>
+            <li><a href="#indicateur1" class="nav-link">Indicateur 1</a></li>
+            <li><a href="#indicateur2" class="nav-link">Indicateur 2</a></li>
+        </ul>
+        <hr>
+        <ul>
+            <li><a href="Accueil.html" class="nav-link">Accueil</a></li>
+            <li><a href="mission1.html" class="nav-link">Mission 1</a></li>
+            <li><a href="mission2.html" class="nav-link">Mission 2</a></li>
+            <li><a href="mission3.html" class="nav-link">Mission 3</a></li>
+            <li><a href="conclusion.html" class="nav-link">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <section id="contexte" class="project-section context-block">
+            <h1>Mission 2: Prise en main des Données de KDou en SQL sur Access</h1>
+            <h2>Contexte de la Mission</h2>
+                <p>Cette mission vise à commencer l'exploitation des données de l'entreprise KDou pour par la suite donner des indicateurs et analyses pertinentes. Le logiciel utilisé est Acces, un logiciel Low Code.</p>
+        </section>
+
+        <hr class="indicator-separator">
+
+        <section id="indicateur1" class="project-section indicator-block">
+            <h2 class="indicator-title">Indicateur 1</h2>
+            <div class="indicator-part">
+                <h3>1. Énoncé</h3>
+                    <p>Quels sont les produits conditionnés dans du carton ou dans du verre ?</p>
+            </div>
+            <div class="indicator-part">
+                <h3>2. Objectif</h3>
+                    <p>Pour suivre la politique environnementale de KDou, le conditionnement des produits est une information primordiale.
+                        Il est ainsi important de mettre en avant les produits conditionnés avec des matériaux recyclables facilement,
+                        comme le verre et le carton. Pour cela, il faut garder que les produits emballés dans du carton ou du verre dans la
+                        table Produit. C’est indiqué dans l’attribut Quantité Par Unité mais il faut prendre en compte
+                        qu’il n’est pas indiqué que le contenant mais aussi la quantité.</p>
+            </div>
+            <div class="indicator-part sql-code-block">
+                <h3>3. Requête SQL</h3>
+                <pre><code>
+SELECT P.*
+FROM PRODUIT AS P
+WHERE QteParUnit LIKE 'carton' OR QteParUnit LIKE 'verre'
+ORDER BY NomProd;
+                </code></pre>
+            </div>
+            <div class="indicator-part result-image-box">
+                <h3>4. Extrait résultat </h3>
+                <img src="assets/img/resultat1_mission2.jpg" alt="Capture d'écran du résultat SQL dans Access">
+            </div>
+        </section>
+
+        <hr class="indicator-separator">
+
+        <section id="indicateur2" class="project-section indicator-block">
+            <h2 class="indicator-title">Indicateur 2</h2>
+            <div class="indicator-part">
+                <h3>1. Énoncé</h3>
+                <p> Pour optimiser les livraisons, on regarde quels couples de clients sont à Paris. Lister les
+                    possibilités avec pour chacun Code, société et mail.</p>
+            </div>
+            <div class="indicator-part">
+                <h3>2. Objectif</h3>
+                <p>Afin de faire des économies sur la livraison et réduire l'impact environnemental,
+                    il peut être interessant de creer des couples possibles de clients d'une même ville, ici Paris.
+                    Pour cela, nous devons garder que les clients Parisiens, ensuite créer tous les couples
+                    possibles. On gardera les attributs Code, société et mail de chacun.</p>
+            </div>
+            <div class="indicator-part sql-code-block">
+                <h3>3. Requête SQL</h3>
+                <pre><code>
+SELECT C1.CodeCli, C1.Societe, C1.MailCli, C2.CodeCli, C2.Societe, C2.MailCli
+FROM CLIENTELE AS C1 INNER JOIN CLIENTELE AS C2 ON C1.Ville=C2.VIlle
+WHERE C1.Ville LIKE 'Paris' AND C2.Ville LIKE 'Paris' AND (C1.Societe NOT LIKE C2.Societe);
+                </code></pre>
+            </div>
+            <div class="indicator-part result-image-box">
+                <h3>4. Extrait résultat </h3>
+                <img src="assets/img/resultat2_mission2.jpg" alt="Capture d'écran du résultat SQL dans Access">
+            </div>
+        </section>
+
+        <hr class="indicator-separator">
+
+    </main>
+</body>
+</html>

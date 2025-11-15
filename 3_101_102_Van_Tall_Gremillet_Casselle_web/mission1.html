@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 1: KDou sur Excel</title>
+    <link rel="Stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>Mission 1 : Indicateurs Clés</h2>
+        <ul>
+            <li><a href="#contexte" class="nav-link">Contexte de la Mission</a></li>
+            <li><a href="#indicateur1" class="nav-link">Exemples</a></li>
+            <li><a href="#indicateur2" class="nav-link">Conclusion</a></li>
+        </ul>
+        <hr>
+        <ul>
+            <li><a href="Accueil.html" class="nav-link">Accueil</a></li>
+            <li><a href="mission1.html" class="nav-link">Mission 1</a></li>
+            <li><a href="mission2.html" class="nav-link">Mission 2</a></li>
+            <li><a href="mission3.html" class="nav-link">Mission 3</a></li>
+            <li><a href="conclusion.html" class="nav-link">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <section id="contexte" class="project-section context-block">
+            <h1>Mission 1: KDou sur Excel</h1>
+            <h2>Contexte de la Mission</h2>
+                <p>L'objectif de cette mission est de prendre en main la base de donnée de KDou sur Excel et plus précisément de comprendre son organisation entre les différentes tables en répondant à divers questions.</p>
+        </section>
+
+        <hr class="indicator-separator">
+
+        <section id="indicateur1" class="project-section indicator-block">
+            <h2 class="indicator-title">Etude de données</h2>
+            <div class="indicator-part">
+                <h3>Bilan</h3>
+                <p>La base de donnée est organisée comme ceci :</p>
+                <table>
+                    <tr>
+                        <td></td>
+                        <th scope="col">Information(s)</th>
+                    </tr>
+                    <tr>
+                        <th scope="row">Nom Table</th>
+                        <td>Exemple Nom table</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Clé primaire</th>
+                        <td>Exemple Nom clé primaire</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Clé étrangère</th>
+                        <td>Exemple Nom clé étrangère</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Description des attribut</th>
+                        <td>Description colonne par colonne</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="indicator-part">
+                <h3>Fournisseur</h3>
+                <p>Clé primaire : N°Fournisseur</p>
+                <p>Type d'inforation : A : donne des codes à ses fournisseurs pour mieux gérer les données des exportations.
+
+                    B : identifie le nom de la société à quoi correspond le code fournisseur
+
+                    C : identifie un référent chez le fournisseur afin d’avoir un contact.
+
+                    D : identifie le poste du contact
+
+                    E : Donne l’adresse du fournisseur pour mieux prévoir le parcours d’exportation.
+
+                    F : //
+
+                    G : //
+
+                    H : //
+
+                    I : //
+
+                    J : permet d’avoir un contact téléphonique en cas de problème ou demande de rdv </p>
+            </div>
+            <div class="indicator-part sql-code-block">
+                <h3>Produit</h3>
+                <p>Clé primaire : Ref produit</p>
+                <p>Clé étrangère : N°fournisseur/code catégorie</p>
+                <p>Type d'information : A : donne des codes à ses produits pour mieux gérer les données des exportations.
+
+                    B : donne les codes de ses fournisseurs pour chaque produit pour mieux gérer les exportations.
+
+                    C : Classe chaque type de produit dans des catégories pour mieux identifier le type.
+
+                    D : Identifie précisément le produit en question.
+
+                    E : Donne les quantités par unité, 1 acheté équivaut à la quantité indiquée
+
+                    F : Donne le prix par unité
+
+                    G : stock des différents produits chez les fournisseurs </p>
+            </div>
+            <div class="indicator-part result-image-box">
+                <h3>Catégorie</h3>
+                <p>Clé primaire : code categ</p>
+                <p>Type d'information : A : Identifie une catégorie de produit par un code pour faciliter le traitement
+
+                    B : Nomme la catégorie
+
+                    C : Décrit la catégorie pour mieux classer les produits
+
+                    D : calcule ma marge effective pour chaque catégorie pour mieux calculer le CA final et le coût d’exportation à facturer au client.  </p>
+            </div>
+            <div class="indicator-part sql-code-block">
+                <h3>Clientèle</h3>
+                <p>Clé primaire : Code Client</p>
+                <p>Type d'information : A : Donne un code à chaque client pour faciliter le traitement
+
+                    B : identifie le client du code correspondant
+
+                    C : son référent
+
+                    D : Adresse
+
+                    E : Ville
+
+                    F : Code postal
+
+                    G : Pays
+
+                    I : tel </p>
+            </div>
+            <div class="indicator-part sql-code-block">
+                <h3>Commande</h3>
+                <p>Clé primaire : Num commande</p>
+                <p>Clé étrangère : Code client</p>
+                <p>Type d'information : A : Identifie chaque commande par un numéro pour fluidifier le traitement
+
+                    B : identifie le client correspondant par son code
+
+                    C : date commande
+
+                    D : limite de livraison
+
+                    E : date d’envoi pour le suivi colis
+
+                    F : frais de port à facturer  </p>
+            </div>
+            <div class="indicator-part sql-code-block">
+                <h3>Détail Commande</h3>
+                <p>Clé étrangère : Ref produit/Numéro commande</p>
+                <p>Type d'information : A : détaille toutes les commandes et ce, par produit de chaque commande (une ligne= un produit)
+
+                    B : détaille la ref produit associée
+
+                    C : la quantité pour gérer les stocks et l’envoi
+
+                    D : Les remises associées pour la facturation  </p>
+            </div>
+        </section>
+
+        <hr class="indicator-separator">
+
+        <section id="indicateur2" class="project-section indicator-block">
+            <h2 class="indicator-title">Exemples d'exploitation des données</h2>
+            <div class="indicator-part">
+                <h3>Énoncé 1</h3>
+                <p>Est-ce qu’il y a des clients qui n’ont pas passé de commande ? </p>
+                <p>Réponse :</p>
+                <p>Oui 4 n'ont pas passé commande : kevin macho maipa deage (codes client)</p>
+            </div>
+            <div class="indicator-part">
+                <h3>Enoncé 2</h3>
+                <p>Une cliente Maria Larson affirme que certaines de ses commandes de novembre 2021 n’ont
+                    pas été traitées</p>
+                <p>Réponse :</p>
+                <p>Concernant Maria Larson, en effet, les commandes de novembre 2021 n’ont pas été envoyé. Le problème doit venir du code client mal enregistré, avec le chiffre 0 au lieu de la lettre O dans le code FOLKO.</p>
+            </div>
+            <div class="indicator-part sql-code-block">
+                <h3>Enoncé 3</h3>
+                <p>Un client "Marc Randon" a signalé à plusieurs reprises des problèmes de communication avec le
+                    personnel de KDou</p>
+                <p>Réponse :</p>
+                <p>Concernant Marc Randon, le numéro de téléphone de son entreprise a été ici aussi mal enregistré. Le format n’est pas correct, il manque les points entre chaque paire de chiffres.</p>
+            </div>
+        </section>
+
+        <hr class="indicator-separator">
+
+        <section id="indicateur3" class="project-section indicator-block">
+            <h2 class="indicator-title">Conclusion</h2>
+            <div class="indicator-part">
+                <p>Excel ne permet pas les relations entre les tables, ce qui rend difficile l'extraction de certaines données. Par exemple, pour l'énoncé 1, nous avons regardé un par un les clients n'aillant pas commandé entre la table Commande et la table Clientèle.</p>
+                <p>Ensuite, on ne peut pas obliger un certain format ou obliger la coherence entre des donnnées ou deux tables. Pour l'énoncé 2, le code client enregistré était mauvais ce qui a tout bloqué. Il aurait été pratique de créer une dépendance à l'enregistrement pour ne pas pouvoir enregistrer un mauvais code. Avec l'énoncé 3, le format de téléphone n'était pas bon, ce qui fait que l'extraction du numéro de téléphone pour passer un appel ne se faisait pas correctement. </p>
+            </div>
+        </section>
+        <hr class="indicator-separator">
+    </main>
+</body>
+</html>
